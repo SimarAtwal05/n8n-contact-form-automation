@@ -65,7 +65,8 @@ Threshold Reached?
 
 ### Workflow Design
 
-(Add screenshot)
+![Application Dashboard](Screenshots/Workflow.png)
+
 
 ### Google Sheets Integration
 
