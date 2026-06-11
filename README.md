@@ -70,11 +70,12 @@ Threshold Reached?
 
 ### Google Sheets Integration
 
-(Add screenshot)
+<img width="679" height="170" alt="image" src="https://github.com/user-attachments/assets/f1693df2-1792-43b8-b520-ce3ef6887add" />
+
 
 ### Email Notification Trigger
 
-(Add screenshot)
+![Application Dashboard](Screenshots/Message.png)
 
 ---
 
