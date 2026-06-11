@@ -1,0 +1,254 @@
+{
+  "name": "Contact Form Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Contact Us",
+        "formDescription": "We will get back to you.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Price",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1000"
+                  },
+                  {
+                    "option": "5000"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Text Area",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7ff6975e-d365-4c16-9629-4bed5ee66b3e",
+      "name": "On form submission",
+      "webhookId": "0ce0d64a-2609-4c4d-8a90-e0cef187c2a2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1QK3F4iSLjQxPbBb-VhduV355uMf7HYdz0KmTTKLGn0U",
+          "mode": "list",
+          "cachedResultName": "N8N sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QK3F4iSLjQxPbBb-VhduV355uMf7HYdz0KmTTKLGn0U/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QK3F4iSLjQxPbBb-VhduV355uMf7HYdz0KmTTKLGn0U/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Email": "={{ $json.Email }}",
+            "Message": "={{ $json['Text Area'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Message",
+              "displayName": "Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f116f47e-e92f-4b0c-b3b3-c38b4ced6b9a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5kjW8PBggREjC6yg",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "37e2f892-13ba-40d3-bd8c-86263f0ea95b",
+              "leftValue": "={{ $json.Price }}",
+              "rightValue": "1000",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        208
+      ],
+      "id": "06003518-2a81-4e99-849e-463c38aeddf8",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "atwal.swiftie1989@gmail.com",
+        "subject": "New lead",
+        "message": "={{ $('On form submission').item.json['Text Area'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        128
+      ],
+      "id": "7685f298-9d06-4df7-afd1-739beeb9d95b",
+      "name": "Send a message",
+      "webhookId": "8505d073-be3c-4901-a7f7-3b8fc1f9c1a5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "bwEtZO05iKkZYj1n",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "gugsmann@gmail.com",
+        "subject": "max Amount",
+        "emailType": "text",
+        "message": "={{ $json['Text Area'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        320
+      ],
+      "id": "4a9202d5-5bee-4141-b273-3e8972988148",
+      "name": "Send a message1",
+      "webhookId": "486ebf44-68d7-4664-b7f3-d8d1962b3c70",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "bwEtZO05iKkZYj1n",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ef226622-26c4-4a1b-8b2b-44aa38fe3c16",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "22ef55e7a447dc812b01354fb5fc42039f609336e473c6bd6d34dd1b970f2661"
+  },
+  "id": "IGD8ALO4azCmrw4I",
+  "tags": []
+}
